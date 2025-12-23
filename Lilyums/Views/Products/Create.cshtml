@@ -1,0 +1,53 @@
+﻿@model Lilyums.Models.Product
+
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<h2>Yeni Ürün Ekle</h2>
+
+<form asp-action="Create" asp-controller="Products" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Ürün Adı</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fiyat</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Görsel URL</label>
+        <input asp-for="ImageUrl" class="form-control"
+               placeholder="https://..." />
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <select asp-for="Category" class="form-control">
+            <option value="">Seçiniz</option>
+            <option value="Canlı">Canlı</option>
+            <option value="Buket">Buket</option>
+        </select>
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+    <div class="mb-3">
+        <label class="form-label">Ürün Açıklaması</label>
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Ürün hakkında bilgi yazınız..."></textarea>
+    </div>
+
+
+</form>

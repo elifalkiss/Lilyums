@@ -1,0 +1,130 @@
+﻿@model List<Lilyums.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container mt-5">
+    <h2>🛒 Sepetim</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info mt-4">
+            Sepetiniz boş 🌸
+        </div>
+    }
+    else
+    {
+        <table class="table mt-4">
+            <thead>
+                <tr>
+                    <th>Ürün</th>
+                    <th>Fiyat</th>
+                    <th>Adet</th>
+                    <th>Toplam</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@item.ImageUrl" style="height:60px;object-fit:cover;" />
+                            @item.Name
+                        </td>
+                        <td>@item.Price ₺</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary btn-sm"
+                                        onclick="decrease(@item.ProductId)">
+                                    −
+                                </button>
+
+                                <strong>@item.Quantity</strong>
+
+                                <button class="btn btn-outline-secondary btn-sm"
+                                        onclick="increase(@item.ProductId)">
+                                    +
+                                </button>
+                            </div>
+                        </td>
+
+                        <td>@(item.Price* item.Quantity) ₺</td>
+                        <td>
+                            <a asp-controller="Cart"
+                               asp-action="Remove"
+                               asp-route-productId="@item.ProductId"
+                               class="btn btn-danger btn-sm">
+                                Sil
+                            </a>
+                    <tr>
+                        <td colspan="5">
+                            <form asp-controller="Cart"
+                                  asp-action="UpdateNote"
+                                  method="post"
+                                  class="mt-2">
+
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+
+                                <select class="form-select mb-2"
+                                        onchange="this.nextElementSibling.value = this.value">
+                                    <option value="">🌸 Hazır not seç</option>
+                                    <option>Seni çok seviyorum 💖</option>
+                                    <option>İyi ki doğdun 🌷</option>
+                                    <option>Gülüşün dünyayı güzelleştiriyor ✨</option>
+                                    <option>Kalbimin en güzel köşesine 🌹</option>
+                                    <option>Birlikte nice mutlu günlere 💐</option>
+                                </select>
+
+                                
+                                <input type="text"
+                                       name="note"
+                                       value="@item.Note"
+                                       class="form-control"
+                                       placeholder="🌸 Çiçek notu (örn: Seni çok seviyorum)" />
+
+                                <button type="submit" class="btn btn-outline-success btn-sm mt-2">
+                                    Notu Kaydet
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h4 class="text-end">
+            Toplam:
+            <strong>
+                @Model.Sum(x => x.Price * x.Quantity) ₺
+            </strong>
+        </h4>
+    }
+</div>
+<script>
+    function increase(productId) {
+        fetch('/Cart/Increase?productId=' + productId, {
+            method: 'POST'
+        }).then(() => location.reload());
+    }
+
+    function decrease(productId) {
+        fetch('/Cart/Decrease?productId=' + productId, {
+            method: 'POST'
+        }).then(() => location.reload());
+    }
+</script>
+
+
+<div class="text-end mt-4">
+    <a asp-controller="Order"
+       asp-action="Checkout"
+       class="btn btn-success btn-lg">
+        ✅ Siparişi Tamamla
+    </a>
+</div>

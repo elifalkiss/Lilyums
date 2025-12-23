@@ -1,0 +1,8 @@
+﻿@model List<Lilyums.Models.Product>
+
+<h2>🌱 Canlı Çiçekler</h2>
+
+@foreach (var item in Model)
+{
+    <p>@item.Name - @item.Price ₺</p>
+}

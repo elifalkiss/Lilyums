@@ -1,0 +1,160 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+        height: 250px;
+        object-fit: cover;
+    }
+.side-flower.left {
+    transform: scaleX(-1);
+}
+.side-flower {
+    height: 50px; /* burayý küçült / büyüt */
+    width: auto;
+}
+.side-flower {
+    opacity: 0.85;
+}
+
+.lilyums-title {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+}
+.lilyums-title {
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.15);
+}
+.subtitle {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #6c757d;
+    margin-top: 20px;
+}
+body {
+    background-color: #fffaf4;
+}
+.navbar {
+    background-color: #f8e7ed !important;
+    padding: 14px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+
+}
+
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 56px; /* navbar yüksekliði kadar aþaðý */
+    left: -220px;
+    width: 220px;
+    height: calc(100% - 56px);
+    background-color: #fdecef;
+    padding: 20px;
+    transition: left 0.3s ease;
+    z-index: 1200;
+}
+
+
+    .sidebar.open {
+        left: 0;
+    }
+
+.sidebar-title {
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 18px;
+    color: #1b5e3c;
+    text-align: center;
+}
+
+
+.sidebar a {
+    display: block;
+    margin-bottom: 12px;
+    color: #1b5e3c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .sidebar a:hover {
+        text-decoration: underline;
+    }
+
+/* MENU BUTTON */
+.menu-btn {
+    position: fixed;
+    top: 70px; /* navbar'ýn ALTINA itiyoruz */
+    left: 15px;
+    font-size: 22px;
+    background: #fdecef;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1100;
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+    .overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+.sidebar {
+    transition: left 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+.product-image {
+    width: 100% !important;
+    height: 220px !important;
+    object-fit: cover !important;
+    display: block;
+}
+
+
+
+
+
+
+

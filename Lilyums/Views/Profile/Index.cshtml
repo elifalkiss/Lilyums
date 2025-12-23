@@ -1,0 +1,26 @@
+﻿@model List<Lilyums.Models.Order>
+
+<h2>👤 Profilim</h2>
+
+<p><strong>Email:</strong> @Context.Session.GetString("UserEmail")</p>
+
+<hr />
+
+<h4>📦 Sipariş Geçmişim</h4>
+
+@if (!Model.Any())
+{
+    <p>Henüz siparişiniz yok.</p>
+}
+else
+{
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <p><strong>Tarih:</strong> @order.OrderDate</p>
+                <p><strong>Toplam:</strong> @order.TotalPrice ₺</p>
+            </div>
+        </div>
+    }
+}

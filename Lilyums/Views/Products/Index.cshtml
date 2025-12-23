@@ -1,0 +1,162 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@model List<Lilyums.Models.Product>
+
+@{
+    ViewData["Title"] = "Lilyums";
+}
+
+<div style="display:flex; justify-content:center; align-items:center; gap:15px; margin-bottom:20px;">
+    <img src="https://static.rfstat.com/logo-maker/icons/5c90ce844a760457649d9ede/d5805e87bd7377ed101e28c82dd8736e.png"
+         style="height:45px; transform:scaleX(-1);" />
+
+    <h1 style="font-family:'Dancing Script', cursive; font-size:3.5rem; color:#198754; margin:0;">
+        Lilyums
+    </h1>
+
+    <img src="https://static.rfstat.com/logo-maker/icons/5c90ce844a760457649d9ede/d5805e87bd7377ed101e28c82dd8736e.png"
+         style="height:45px;" />
+</div>
+<form method="get" asp-action="Index" class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">Tüm Kategoriler</option>
+            <option value="canli">🌱 Canlı Çiçek</option>
+            <option value="buket">💐 Buket</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <input type="number"
+               name="minPrice"
+               class="form-control"
+               placeholder="Min Fiyat" />
+    </div>
+
+    <div class="col-md-3">
+        <input type="number"
+               name="maxPrice"
+               class="form-control"
+               placeholder="Max Fiyat" />
+    </div>
+
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-success w-100">
+            Filtrele
+        </button>
+    </div>
+
+</form>
+
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+
+                <!-- RESME TIKLAYINCA DETAILS -->
+                <a asp-action="Details" asp-route-id="@item.Id"
+                   style="text-decoration:none;">
+                    <div style="width:100%; height:220px; overflow:hidden;">
+                        <img src="@item.ImageUrl"
+                             style="width:100%; height:100%; object-fit:cover;" />
+                    </div>
+                </a>
+
+                <div class="card-body text-center">
+
+                    <!-- İSME TIKLAYINCA DETAILS -->
+                    <a asp-action="Details" asp-route-id="@item.Id"
+                       style="text-decoration:none; color:black;">
+                        <h5 class="fw-bold">@item.Name</h5>
+                    </a>
+
+                    <p class="text-success fw-bold fs-5">@item.Price ₺</p>
+
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm text-white">
+                                Düzenle
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                                Sil
+                            </a>
+                        }
+
+
+                        <button class="btn btn-success btn-sm"
+                                onclick="addToCart(@item.Id, window.location.pathname)">
+                            Sepete Ekle
+                        </button>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div class="container mt-3">
+    @if (HttpContextAccessor.HttpContext.Session.GetString("UserRole") == "Admin")
+    {
+        <div class="mb-3 text-end">
+            <a href="/Products/Create" class="btn btn-success btn-lg">
+                ➕ Yeni Ürün Ekle
+            </a>
+        </div>
+    }
+</div>
+
+<!-- TOAST -->
+<div id="cart-toast"
+     style="
+        display:none;
+        position:fixed;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        background:#198754;
+        color:white;
+        padding:16px 28px;
+        border-radius:12px;
+        font-size:18px;
+        z-index:9999;
+        box-shadow:0 10px 30px rgba(0,0,0,.3);
+     ">
+    🛒 Ürün sepete eklendi
+</div>
+
+<script>
+    function addToCart(productId, returnUrl) {
+        fetch('/Cart/AddToCart?productId=' + productId + '&returnUrl=' + returnUrl, {
+            method: 'POST'
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.loginRequired) {
+                window.location.href = '/Account/Login?returnUrl=' + returnUrl;
+                return;
+            }
+
+            if (data.success) {
+                const toast = document.getElementById('cart-toast');
+                toast.style.display = 'block';
+
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2000);
+            }
+        });
+    }
+</script>
+
+

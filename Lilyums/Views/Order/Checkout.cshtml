@@ -1,0 +1,99 @@
+﻿@model List<Lilyums.Models.CartItem>
+
+<form asp-action="Confirm" method="post">
+
+    <h4>📍 Teslimat Bilgileri</h4>
+
+    <input name="FullName" class="form-control mb-2" placeholder="Ad Soyad" required />
+    <input name="Phone" class="form-control mb-2" placeholder="Telefon" required />
+    <input name="City" class="form-control mb-2" placeholder="İl" required />
+    <input name="District" class="form-control mb-2" placeholder="İlçe" required />
+
+    <textarea name="Address"
+              class="form-control mb-3"
+              placeholder="Açık adres"
+              required></textarea>
+
+    <h4>💳 Ödeme Yöntemi</h4>
+
+    <select name="PaymentMethod" class="form-select mb-4">
+        <option value="Kapıda Ödeme">Kapıda Ödeme</option>
+        <option value="Kredi Kartı (Simülasyon)">Kredi Kartı</option>
+    </select>
+    <div id="card-area" style="display:none;">
+
+        <h5 class="mt-3">💳 Kart Bilgileri</h5>
+
+        <input name="CardName"
+               class="form-control mb-2"
+               placeholder="Kart Üzerindeki İsim" />
+
+        <input name="CardNumber"
+               class="form-control mb-2"
+               placeholder="Kart Numarası"
+               maxlength="16" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <input name="ExpireDate"
+                       class="form-control mb-2"
+                       placeholder="AA/YY" />
+            </div>
+            <div class="col-md-6">
+                <input name="CVV"
+                       class="form-control mb-2"
+                       placeholder="CVV"
+                       maxlength="3" />
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <h2>🧾 Siparişi Tamamla</h2>
+
+    <p><strong>Email:</strong> @ViewBag.Email</p>
+
+    <table class="table mt-3">
+        <thead>
+            <tr>
+                <th>Ürün</th>
+                <th>Adet</th>
+                <th>Fiyat</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Quantity</td>
+                    <td>@(item.Price* item.Quantity) ₺</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4 class="text-end">
+        Toplam: <strong>@Model.Sum(x => x.Price * x.Quantity) ₺</strong>
+    </h4>
+
+    <button type="submit" class="btn btn-success btn-lg w-100 mt-4">
+        ✔️ Siparişi Tamamla
+    </button>
+
+</form>
+<script>
+    const paymentSelect = document.querySelector('[name="PaymentMethod"]');
+    const cardArea = document.getElementById('card-area');
+
+    paymentSelect.addEventListener('change', function () {
+        if (this.value.includes('Kredi')) {
+            cardArea.style.display = 'block';
+        } else {
+            cardArea.style.display = 'none';
+        }
+    });
+</script>
+
